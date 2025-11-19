@@ -1,7 +1,7 @@
 const AboutMeItem = ({label, value}) => {
     return (
         <h1>
-            {label} "{value}"
+            {label}: "{value}"
         </h1>
     );
 };

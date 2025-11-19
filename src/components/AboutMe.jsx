@@ -19,7 +19,7 @@ const AboutMe = () => {
                 {aboutMeItems.map((item) =>
                     <AboutMeItem
                         label={item}
-                        value={person[item.toLowerCase().replace(' ', '_').replace(':', '')]}
+                        value={person[item.toLowerCase().replace(' ', '_')]}
                         key={item}/>)}
             </div>
         );

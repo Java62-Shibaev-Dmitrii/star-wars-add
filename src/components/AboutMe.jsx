@@ -11,7 +11,6 @@ const AboutMe = () => {
             .then(res => res.json())
             .then(data => setPerson(data))
             .catch(() => setPerson('Failed to fetch data.'));
-        // return () => console.log('Component OpeningCrawl unmounted');
     }, [])
 
     if (person) {

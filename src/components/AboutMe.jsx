@@ -8,7 +8,12 @@ const AboutMe = () => {
 
     useEffect(() => {
         const person_data = localStorage.getItem("person_data");
-        if (person_data) {
+        const date_of_person_data = localStorage.getItem("date_of_person_data");
+        const currentDate = new Date();
+        const difDateMs = currentDate - new Date(date_of_person_data);
+        const difDays = difDateMs/(1000*60*60*24);
+
+        if (person_data && difDays<30) {
             setPerson(JSON.parse(person_data));
         } else {
             fetch(`${base_url}/v1/peoples/1`)
@@ -16,12 +21,10 @@ const AboutMe = () => {
                 .then(data => {
                     setPerson(data);
                     localStorage.setItem("person_data", JSON.stringify(data));
+                    localStorage.setItem("date_of_person_data", currentDate);
                 })
         }
     }, [])
-
-    console.log(`person ${person}`)
-
     return (
         <>   {!!(person) &&
             <div className="aboutMe">

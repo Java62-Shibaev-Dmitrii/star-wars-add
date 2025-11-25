@@ -4,9 +4,7 @@ import StarWars from "./StarWars.jsx";
 import Contact from "./Contact.jsx";
 import Home from "./Home.jsx";
 
-
 const Main = ({page}) => {
-
     switch (page) {
         case navItems[1]:
             return <AboutMe/>;

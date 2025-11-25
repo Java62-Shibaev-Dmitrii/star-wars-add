@@ -7,10 +7,19 @@ const AboutMe = () => {
     const [person, setPerson] = useState();
 
     useEffect(() => {
-        fetch(`${base_url}/v1/peoples/1`)
-            .then(res => res.json())
-            .then(data => setPerson(data))
+        const person_data = localStorage.getItem("person_data");
+        if (person_data) {
+            setPerson(JSON.parse(person_data));
+        } else {
+            fetch(`${base_url}/v1/peoples/1`)
+                .then(res => res.json())
+                .then(data => {
+                    setPerson(data);
+                    localStorage.setItem("person_data", JSON.stringify(data));
+                })
+        }
     }, [])
+
     console.log(`person ${person}`)
 
     return (

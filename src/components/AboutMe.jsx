@@ -10,11 +10,11 @@ const AboutMe = () => {
         fetch(`${base_url}/v1/peoples/1`)
             .then(res => res.json())
             .then(data => setPerson(data))
-            .catch(() => setPerson('Failed to fetch data.'));
     }, [])
+    console.log(`person ${person}`)
 
-    if (person) {
-        return (
+    return (
+        <>   {!!(person) &&
             <div className="aboutMe">
                 {aboutMeItems.map((item) =>
                     <AboutMeItem
@@ -22,8 +22,8 @@ const AboutMe = () => {
                         value={person[item.toLowerCase().replace(' ', '_')]}
                         key={item}/>)}
             </div>
-        );
-    }
+        } </>
+    )
 };
 
 export default AboutMe;
